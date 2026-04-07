@@ -16,7 +16,7 @@ cp .env.example .env
 cd frontend
 cp .env.example .env.local
 # Edit .env.local:
-# - VITE_API_BASE_URL=http://localhost:9001/api
+# - VITE_API_BASE_URL=https://your-backend.onrender.com/api
 ```
 
 ### **Step 2: Install & Run**
@@ -25,7 +25,7 @@ cp .env.example .env.local
 cd backend
 npm install
 npm run dev
-# You should see: ✅ Server running on http://localhost:9001
+# You should see: ✅ Server running on https://your-backend.onrender.com
 
 # Terminal 2 - Frontend
 cd frontend
@@ -278,7 +278,7 @@ Score - Quality: 90, Efficiency: 85, Readability: 92
 
 ### **Test Auth Endpoint:**
 
-**POST** `http://localhost:9001/api/auth/login`
+**POST** `https://your-backend.onrender.com/api/auth/login`
 
 Headers:
 ```
@@ -311,7 +311,7 @@ Body:
 
 ### **Test Jarvis Endpoint:**
 
-**POST** `http://localhost:9001/api/jarvis/chat`
+**POST** `https://your-backend.onrender.com/api/jarvis/chat`
 
 Headers:
 ```
@@ -350,7 +350,7 @@ Body:
 
 ### **Test Resume Endpoint:**
 
-**POST** `http://localhost:9001/api/resume/analyze`
+**POST** `https://your-backend.onrender.com/api/resume/analyze`
 
 Headers:
 ```
@@ -384,7 +384,7 @@ Body:
 
 ### **Test Leaderboard Endpoint:**
 
-**GET** `http://localhost:9001/api/leaderboard?page=1&limit=10`
+**GET** `https://your-backend.onrender.com/api/leaderboard?page=1&limit=10`
 
 Headers:
 ```
@@ -422,7 +422,7 @@ Authorization: Bearer [YOUR_TOKEN]
 Error: Request failed with status 0
 Solution: 
 1. Check backend: npm run dev in backend directory
-2. Check port: Should be 9001 (http://localhost:9001)
+2. Check port: Should be 9001 (https://your-backend.onrender.com)
 3. Check CORS: Browser console should not show CORS errors
 ```
 
@@ -458,7 +458,7 @@ Solution:
 Error: Access to XMLHttpRequest blocked by CORS
 Solution:
 1. Frontend should be on localhost:5173
-2. Backend should be on localhost:9001
+2. Backend should be on https://your-backend.onrender.com
 3. Both running with npm run dev (development mode)
 ```
 

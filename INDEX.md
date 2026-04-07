@@ -353,7 +353,7 @@ FRONTEND_URL=http://localhost:5173
 
 ### **Frontend (.env.local)**
 ```env
-VITE_API_BASE_URL=http://localhost:9001/api
+VITE_API_BASE_URL=https://your-backend.onrender.com/api
 ```
 
 ---

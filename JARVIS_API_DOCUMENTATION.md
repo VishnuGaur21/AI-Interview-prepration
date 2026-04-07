@@ -1103,7 +1103,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ## 📍 **BASE URL**
 
-- **Development:** `http://localhost:9001/api`
+- **Development:** `https://your-backend.onrender.com/api`
 - **Production:** `https://api.yourdomain.com/api`
 
 ---

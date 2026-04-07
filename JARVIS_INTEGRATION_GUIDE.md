@@ -413,7 +413,7 @@ If Jarvis needs debugging:
 **Debug Commands:**
 ```bash
 # Backend: Test Jarvis route
-curl -X POST http://localhost:9001/api/ai/jarvis-chat \
+curl -X POST https://your-backend.onrender.com/api/ai/jarvis-chat \
   -H "Authorization: Bearer YOUR_JWT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"message":"hi"}'

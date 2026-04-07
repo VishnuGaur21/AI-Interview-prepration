@@ -73,7 +73,7 @@
    ✅ JWT_SECRET: ✓ Set
    ✅ PORT: 9001 (default)
    ✅ MongoDB connected successfully
-   ✅ Server Started on http://localhost:9001
+   ✅ Server Started on https://your-backend.onrender.com
    ```
 
 ### **Frontend Setup**
@@ -86,7 +86,7 @@
 
 2. **Verify the API URL**:
    ```env
-   VITE_API_BASE_URL=http://localhost:9001/api
+   VITE_API_BASE_URL=https://your-backend.onrender.com/api
    ```
 
 3. **Install dependencies**:
@@ -108,7 +108,7 @@
 ### **Test 1: Backend is Running**
 Open browser and visit:
 ```
-http://localhost:9001
+https://your-backend.onrender.com
 ```
 Should see: `🚀 API is running successfully`
 
@@ -129,7 +129,7 @@ You should NOT see:
 4. **Check Console Logs**:
    ```
    📝 Signup attempt with: { name: 'Test User', email: 'test@example.com', hasPassword: true }
-   📤 Sending signup request to: http://localhost:9001/api/auth/signup
+   📤 Sending signup request to: https://your-backend.onrender.com/api/auth/signup
    📦 Request payload: { name: 'Test User', email: 'test@example.com' }
    ```
 
@@ -142,7 +142,7 @@ You should NOT see:
 4. **Check Console Logs**:
    ```
    📝 Login attempt with: { email: 'test@example.com', hasPassword: true }
-   📤 Sending login request to: http://localhost:9001/api/auth/login
+   📤 Sending login request to: https://your-backend.onrender.com/api/auth/login
    📦 Request payload: { email: 'test@example.com' }
    ✅ Login response received: { success: true, data: {...}, message: '...' }
    💾 Token saved to localStorage
@@ -233,7 +233,7 @@ Body: { email: 'john@example.com', password: 'xyz123' }
 ### **Frontend Console - Successful Login**
 ```
 📝 Login attempt with: { email: 'john@example.com', hasPassword: true }
-📤 Sending login request to: http://localhost:9001/api/auth/login
+📤 Sending login request to: https://your-backend.onrender.com/api/auth/login
 📦 Request payload: { email: 'john@example.com' }
 ✅ Login response received: {success: true, data: {...}}
 💾 Token saved to localStorage
@@ -272,7 +272,7 @@ Body: { email: 'john@example.com', password: 'xyz123' }
 cd backend
 npm run dev
 ```
-Wait for: `✅ Server Started on http://localhost:9001`
+Wait for: `✅ Server Started on https://your-backend.onrender.com`
 
 ### **Terminal 2: Start Frontend**
 ```bash

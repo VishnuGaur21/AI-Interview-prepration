@@ -1,7 +1,10 @@
 // utils/axiosInstance.js
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:9001/api";
+const API_ROOT = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || (typeof window !== 'undefined' && window.location ? window.location.origin : 'http://localhost:9001');
+const API_BASE_URL = `${API_ROOT.replace(/\/$/, '')}/api`;
+
+console.log('🛰️ axios baseURL set to', API_BASE_URL);
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,

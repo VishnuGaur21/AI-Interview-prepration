@@ -95,20 +95,61 @@ class OpenAIService {
 
       // Final fallback: return helpful static response so UI never breaks
       console.warn('⚠️ No Ollama or OpenAI available — returning static fallback response');
-      const fallback = `AI is starting... please try again in a moment.
 
-Meanwhile, here are some quick interview tips and starter questions:
-1) Tell me about yourself (focus on concise career narrative)
-2) What are your strengths and a related example?
-3) Describe a technical project you built and the challenges you overcame.
+      // Detect whether the prompt explicitly asked for a JSON-formatted response.
+      const joinedMessages = Array.isArray(messages) ? messages.map(m => m.content || '').join('\n') : '';
+      const promptLower = prompt.toLowerCase();
+      const wantsJson = /format your response as json/i.test(joinedMessages) || /format your response as json/i.test(promptLower) || /format your response as json/i.test(messages[0]?.content || '');
 
-Quick tips:
-- Use STAR (Situation, Task, Action, Result) for behavioral answers.
-- Quantify achievements where possible (numbers, impact).
-- Tailor keywords to the job description for ATS.
+      const genericTips = `AI is starting... please try again in a moment.\n\nMeanwhile, here are some quick interview tips and starter questions:\n1) Tell me about yourself (focus on concise career narrative)\n2) What are your strengths and a related example?\n3) Describe a technical project you built and the challenges you overcame.\n\nQuick tips:\n- Use STAR (Situation, Task, Action, Result) for behavioral answers.\n- Quantify achievements where possible (numbers, impact).\n- Tailor keywords to the job description for ATS.\n\nIf you'd like, try again in a few moments — Jarvis will provide a fuller answer when the AI service is available.`;
 
-If you'd like, try again in a few moments — Jarvis will provide a fuller answer when the AI service is available.`;
-      return fallback;
+      if (wantsJson) {
+        // Try to produce a minimal, well-formed JSON string matching common JSON request shapes.
+        // Heuristics: resume analysis, question generation, or a generic JSON wrapper.
+        const userContent = (messages.find(m => m.role === 'user') || {}).content || '';
+
+        // Resume-style analysis detection
+        if (/atsscore|grammarIssues|missingKeywords|skills|experience/i.test(joinedMessages)) {
+          const text = userContent || '';
+          const words = text.split(/\s+/).filter(Boolean);
+          const length = words.length;
+          const keywords = ['javascript','react','node','python','java','sql','aws','docker','tensorflow','git','mongodb'];
+          const found = [];
+          for (const kw of keywords) if (text.toLowerCase().includes(kw)) found.push(kw);
+          const atsScore = Math.min(95, Math.round(Math.max(30, Math.min(90, (found.length * 8) + (Math.min(100, length / 10)) ))));
+          const analysis = {
+            atsScore,
+            grammarIssues: [],
+            missingKeywords: keywords.filter(k => !found.includes(k)).slice(0, 10),
+            suggestedImprovements: [
+              'Add more measurable achievements with numbers',
+              'Use consistent formatting and section headings',
+              'Include relevant keywords for your target role'
+            ],
+            skills: found,
+            experience: [],
+            education: [],
+            summary: `Heuristic analysis: Found ${found.length} relevant keywords. Resume length ${length} words.`
+          };
+          return JSON.stringify(analysis);
+        }
+
+        // Question-generation detection
+        if (/questions"|generate .* questions|questions for/i.test(joinedMessages)) {
+          const q = {
+            questions: [
+              { id: 'q1', question: 'Tell me about a challenging project you worked on.', topic: 'general', difficulty: 'medium', hints: ['Focus on impact'], expectedAnswer: 'High-level overview with technical details and impact', timeLimit: 5 }
+            ]
+          };
+          return JSON.stringify(q);
+        }
+
+        // Generic JSON wrapper fallback
+        return JSON.stringify({ fallback: true, message: genericTips });
+      }
+
+      // Non-JSON fallback (keeps backwards-compatible free-text behavior for chat)
+      return genericTips;
     } catch (error) {
       console.error("❌ chatCompletion error:", error.response?.data || error.message || error);
       throw new Error(`AI service error: ${error.response?.data?.error?.message || error.message}`);

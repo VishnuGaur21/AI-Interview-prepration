@@ -74,7 +74,7 @@ Frontend (.env.local):
 📍 File: frontend/.env.local
 → Copy from: frontend/.env.local
 → Edit this value:
-   VITE_API_BASE_URL=http://localhost:9001/api
+   VITE_API_BASE_URL=https://your-backend.onrender.com/api
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 STEP 2: INSTALL DEPENDENCIES (3 minutes)
@@ -100,7 +100,7 @@ $ npm run dev
 
 ✓ You should see:
   ✅ MONGO_URI: ✓ Set
-  ✅ Server running on http://localhost:9001
+   ✅ Server running on https://your-backend.onrender.com
 
 Terminal 2 (Frontend):
 $ cd frontend  

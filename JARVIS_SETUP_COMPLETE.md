@@ -115,7 +115,7 @@ cp .env.example .env.local
 
 Edit `frontend/.env.local`:
 ```env
-VITE_API_BASE_URL=http://localhost:9001/api
+VITE_API_BASE_URL=https://your-backend.onrender.com/api
 ```
 
 ### **STEP 2: Install Dependencies**
@@ -144,7 +144,7 @@ You should see:
 ```
 ✅ MONGO_URI: ✓ Set
 ✅ JWT_SECRET: ✓ Set  
-✅ Server Started on http://localhost:9001
+✅ Server Started on https://your-backend.onrender.com
 ```
 
 **Terminal 2 - Frontend:**

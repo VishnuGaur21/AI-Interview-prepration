@@ -296,7 +296,7 @@ server {
   server_name your-domain.com;
 
   location / {
-    proxy_pass http://localhost:9001;
+    proxy_pass https://your-backend.onrender.com;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection 'upgrade';
@@ -444,7 +444,7 @@ npm install @sentry/node
 | Aspect | Development | Production |
 |--------|-------------|------------|
 | Database | Local MongoDB | MongoDB Atlas |
-| API | http://localhost:9001 | https://api.domain.com |
+| API | https://your-backend.onrender.com | https://api.domain.com |
 | Frontend | http://localhost:5173 | https://domain.com |
 | Logging | Console + Files | Centralized Service |
 | SSL | None (HTTP) | Required (HTTPS) |

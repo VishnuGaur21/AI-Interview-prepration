@@ -1,8 +1,12 @@
-// ✅ Safe base URL setup
-const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL
-    ? `${import.meta.env.VITE_API_BASE_URL}`
-    : "http://localhost:9001/api";
+// ✅ Safe base URL setup: prefer VITE_API_URL (root), fall back to VITE_API_BASE_URL
+const API_ROOT = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}`
+  : import.meta.env.VITE_API_BASE_URL
+  ? `${import.meta.env.VITE_API_BASE_URL}`
+  : (typeof window !== 'undefined' && window.location ? window.location.origin : 'http://localhost:9001');
+
+const BASE_URL = `${API_ROOT.replace(/\/$/, '')}/api`;
+console.log('📡 API_BASE_URL resolved to', BASE_URL);
 
 // 📡 API endpoints
 export const API_PATHS = {

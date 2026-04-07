@@ -34,24 +34,10 @@ app.use('/uploads', express.static(uploadsDir))
 connectDB();
 
 // Middlewares
-app.use(
-  cors({
-    origin: function (origin, callback) {
-      if (!origin) return callback(null, true);
-      if (origin.match(/^http:\/\/localhost:\d+$/)) return callback(null, true);
-
-      const allowedOrigins = [
-        'http://localhost:5173',
-        'http://localhost:5174',
-        'http://localhost:5175',
-        'http://localhost:3000'
-      ];
-      if (allowedOrigins.includes(origin)) return callback(null, true);
-      return callback(new Error('Not allowed by CORS'));
-    },
-    credentials: true
-  })
-);
+// CORS: allow configured origin or all in production
+const corsOrigin = process.env.CORS_ORIGIN || '*';
+console.log('🌐 CORS origin configured as:', corsOrigin);
+app.use(cors({ origin: corsOrigin, credentials: true }));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -80,6 +66,12 @@ app.use('/api/leaderboard', leaderboardRoutes);
 
 // Health check
 app.get('/', (req, res) => res.send('🚀 API is running successfully'));
+
+// Catch-all 404 handler for unmatched routes
+app.use((req, res) => {
+  console.warn('⚠️ 404 - Route not found:', req.method, req.originalUrl);
+  res.status(404).json({ success: false, message: 'Route not found' });
+});
 
 // Global error handler
 app.use((err, req, res, next) => {

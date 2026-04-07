@@ -298,7 +298,7 @@ const r2 = generateJarvisResponse("react")
 ### Integration Tests (Recommended)
 ```bash
 # Test endpoint manually
-curl -X POST http://localhost:9001/api/ai/jarvis-chat \
+curl -X POST https://your-backend.onrender.com/api/ai/jarvis-chat \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{"message":"what is react"}'
@@ -367,7 +367,7 @@ cd backend && node index.js
 cd frontend && npm run build
 
 # Test Backend Only
-curl -X POST http://localhost:9001/api/ai/jarvis-chat \
+curl -X POST https://your-backend.onrender.com/api/ai/jarvis-chat \
   -H "Authorization: Bearer TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"message":"hi"}'

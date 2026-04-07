@@ -341,7 +341,7 @@ PORT=9001
 
 ### **2. `frontend/.env.example`** (template)
 ```env
-VITE_API_BASE_URL=http://localhost:9001/api
+VITE_API_BASE_URL=https://your-backend.onrender.com/api
 ```
 
 ### **3. `AUTH_DEBUG_SETUP_GUIDE.md`** (this workspace)
@@ -372,7 +372,7 @@ cp .env.example .env.local
 # Terminal 1 - Backend
 cd backend
 npm run dev
-# Wait for: ✅ Server Started on http://localhost:9001
+# Wait for: ✅ Server Started on https://your-backend.onrender.com
 
 # Terminal 2 - Frontend
 cd frontend
@@ -413,7 +413,7 @@ Follow `QUICK_TEST_GUIDE.md` for 5-minute test procedure
 ```
 Frontend Console:
 📝 Signup attempt with: {name: 'John Doe', email: 'john@test.com', hasPassword: true}
-📤 Sending signup request to: http://localhost:9001/api/auth/signup
+📤 Sending signup request to: https://your-backend.onrender.com/api/auth/signup
 📦 Request payload: {name: 'John Doe', email: 'john@test.com'}
 ✅ Signup response received: {success: true, ...}
 💾 Token saved to localStorage
@@ -465,7 +465,7 @@ Browser:
 If login/signup still fails:
 
 - [ ] Backend .env has MONGO_URI and JWT_SECRET
-- [ ] Frontend .env.local has VITE_API_BASE_URL=http://localhost:9001/api
+- [ ] Frontend .env.local has VITE_API_BASE_URL=https://your-backend.onrender.com/api
 - [ ] Backend running: `npm run dev` in backend folder
 - [ ] Frontend running: `npm run dev` in frontend folder
 - [ ] Browser DevTools Console open to see logs
@@ -484,7 +484,7 @@ If login/signup still fails:
 
 ✅ **You can be confident when:**
 1. Backend logs show `✅ MongoDB connected successfully`
-2. Backend logs show `✅ Server Started on http://localhost:9001`
+2. Backend logs show `✅ Server Started on https://your-backend.onrender.com`
 3. Frontend shows no network errors
 4. Signup creates user (JWT token in response)
 5. Login returns token and redirects

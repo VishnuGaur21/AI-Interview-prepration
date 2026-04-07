@@ -50,7 +50,7 @@ npm run dev
 ✅ PORT: 9001 (default)
 
 ✅ MongoDB connected successfully to: mongodb+srv://...
-✅ Server Started on http://localhost:9001
+✅ Server Started on https://your-backend.onrender.com
 ```
 
 **❌ If you see errors, check:**
@@ -83,7 +83,7 @@ cp .env.example .env.local
 
 **Verify it contains:**
 ```env
-VITE_API_BASE_URL=http://localhost:9001/api
+VITE_API_BASE_URL=https://your-backend.onrender.com/api
 ```
 
 **Install dependencies (if needed):**
@@ -139,7 +139,7 @@ npm run dev
 **In Frontend Console (F12 → Console):**
 ```
 📝 Signup attempt with: {name: 'John Doe', email: 'john123@test.com', hasPassword: true}
-📤 Sending signup request to: http://localhost:9001/api/auth/signup
+📤 Sending signup request to: https://your-backend.onrender.com/api/auth/signup
 📦 Request payload: {name: 'John Doe', email: 'john123@test.com'}
 ✅ Signup response received: {success: true, data: {...}, message: 'User registered successfully'}
 💾 Token saved to localStorage
@@ -197,7 +197,7 @@ Body: {name: 'John Doe', email: 'john123@test.com', password: 'password123'}
 **In Frontend Console:**
 ```
 📝 Login attempt with: {email: 'john123@test.com', hasPassword: true}
-📤 Sending login request to: http://localhost:9001/api/auth/login
+📤 Sending login request to: https://your-backend.onrender.com/api/auth/login
 📦 Request payload: {email: 'john123@test.com'}
 ✅ Login response received: {success: true, data: {...}, message: 'Login successful'}
 💾 Token saved to localStorage

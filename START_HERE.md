@@ -31,7 +31,7 @@ cp .env.example .env.local
 
 Edit `frontend/.env.local`:
 ```env
-VITE_API_BASE_URL=http://localhost:9001/api
+VITE_API_BASE_URL=https://your-backend.onrender.com/api
 ```
 
 ### **Step 2: Install Dependencies (3 minutes)**
@@ -56,7 +56,7 @@ cd backend
 npm run dev
 ```
 
-✅ Should show: `Server running on http://localhost:9001`
+✅ Should show: `Server running on https://your-backend.onrender.com`
 
 **Terminal 2 - Frontend:**
 ```bash
